@@ -1,0 +1,45 @@
+{
+  "name": "svc-idempotency",
+  "version": "1.0.0",
+  "description": "Idempotency service component that prevents duplicate processing of requests using idempotency keys stored in DynamoDB",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "npm test -- --watch",
+    "test:coverage": "npm test -- --coverage",
+    "build": "npm ci --production && npm run package",
+    "package": "node scripts/package.mjs",
+    "local": "node examples/local-server.mjs",
+    "lint": "eslint src/ test/ examples/",
+    "lint:fix": "eslint src/ test/ examples/ --fix",
+    "audit": "npm audit --audit-level=moderate",
+    "audit:fix": "npm audit fix"
+  },
+  "keywords": [
+    "lambda",
+    "aws",
+    "idempotency",
+    "dynamodb",
+    "diverse-platform",
+    "exactly-once",
+    "duplicate-prevention"
+  ],
+  "author": "Diverse Platform Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.699.0",
+    "@aws-sdk/lib-dynamodb": "^3.699.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "archiver": "^7.0.1",
+    "eslint": "^8.57.0",
+    "express": "^4.19.2",
+    "jest": "^29.7.0"
+  }
+}
